@@ -7,7 +7,7 @@ name = "aife"
 dynamic = ["version"]
 description = "Firm-level AI intensity from online job postings: measurement, causal estimation and forecasting"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 license = "Apache-2.0"
 authors = [
     { name = "Liqian Yan", email = "eric@linkscape.app" },
@@ -57,7 +57,7 @@ aife = ["py.typed", "prompts/*.txt", "data/*.csv", "data/*.txt"]
 
 [tool.ruff]
 line-length = 120
-target-version = "py311"
+target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "SIM", "C4", "RUF", "PT", "NPY", "PD002", "PL"]
@@ -65,7 +65,7 @@ ignore = ["PLR0913", "PLR0917", "PLR2004", "PLC0415", "RUF001", "RUF002", "RUF00
 
 [tool.mypy]
 strict = true
-python_version = "3.11"
+python_version = "3.12"
 ignore_missing_imports = true
 untyped_calls_exclude = ["torch", "transformers"]
 

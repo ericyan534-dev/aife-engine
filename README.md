@@ -15,7 +15,7 @@
 
 [![CI](https://github.com/ericyan534-dev/aife-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/ericyan534-dev/aife-engine/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/)
 
 The AIFE Engine reads schema.org job postings from the Web Data Commons, scores each one for how
 deeply the role engages with AI, and turns the scores into a firm-year panel that we use to
