@@ -1,0 +1,248 @@
+iso2,iso3,name,economy,income_fy2024
+AD,AND,Andorra,developed,H
+AE,ARE,United Arab Emirates,developing,H
+AF,AFG,Afghanistan,developing,L
+AG,ATG,Antigua and Barbuda,developing,H
+AI,AIA,Anguilla,developing,
+AL,ALB,Albania,transition,UM
+AM,ARM,Armenia,transition,UM
+AO,AGO,Angola,developing,LM
+AQ,ATA,Antarctica,developing,
+AR,ARG,Argentina,developing,UM
+AS,ASM,American Samoa,developing,H
+AT,AUT,Austria,developed,H
+AU,AUS,Australia,developed,H
+AW,ABW,Aruba,developing,H
+AX,ALA,Åland Islands,developed,
+AZ,AZE,Azerbaijan,transition,UM
+BA,BIH,Bosnia and Herzegovina,transition,UM
+BB,BRB,Barbados,developing,H
+BD,BGD,Bangladesh,developing,LM
+BE,BEL,Belgium,developed,H
+BF,BFA,Burkina Faso,developing,L
+BG,BGR,Bulgaria,developed,UM
+BH,BHR,Bahrain,developing,H
+BI,BDI,Burundi,developing,L
+BJ,BEN,Benin,developing,LM
+BL,BLM,Saint Barthélemy,developing,
+BM,BMU,Bermuda,developed,H
+BN,BRN,Brunei Darussalam,developing,H
+BO,BOL,Bolivia (Plurinational State of),developing,LM
+BQ,BES,"Bonaire, Sint Eustatius and Saba",developing,
+BR,BRA,Brazil,developing,UM
+BS,BHS,Bahamas,developing,H
+BT,BTN,Bhutan,developing,LM
+BV,BVT,Bouvet Island,developing,
+BW,BWA,Botswana,developing,UM
+BY,BLR,Belarus,transition,UM
+BZ,BLZ,Belize,developing,UM
+CA,CAN,Canada,developed,H
+CC,CCK,Cocos (Keeling) Islands,developing,
+CD,COD,Democratic Republic of the Congo,developing,L
+CF,CAF,Central African Republic,developing,L
+CG,COG,Congo,developing,LM
+CH,CHE,Switzerland,developed,H
+CI,CIV,Côte d’Ivoire,developing,LM
+CK,COK,Cook Islands,developing,
+CL,CHL,Chile,developing,H
+CM,CMR,Cameroon,developing,LM
+CN,CHN,China,developing,UM
+CO,COL,Colombia,developing,UM
+CR,CRI,Costa Rica,developing,UM
+CU,CUB,Cuba,developing,UM
+CV,CPV,Cabo Verde,developing,LM
+CW,CUW,Curaçao,developing,H
+CX,CXR,Christmas Island,developing,
+CY,CYP,Cyprus,developing,H
+CZ,CZE,Czechia,developed,H
+DE,DEU,Germany,developed,H
+DJ,DJI,Djibouti,developing,LM
+DK,DNK,Denmark,developed,H
+DM,DMA,Dominica,developing,UM
+DO,DOM,Dominican Republic,developing,UM
+DZ,DZA,Algeria,developing,LM
+EC,ECU,Ecuador,developing,UM
+EE,EST,Estonia,developed,H
+EG,EGY,Egypt,developing,LM
+EH,ESH,Western Sahara,developing,
+ER,ERI,Eritrea,developing,L
+ES,ESP,Spain,developed,H
+ET,ETH,Ethiopia,developing,L
+FI,FIN,Finland,developed,H
+FJ,FJI,Fiji,developing,UM
+FK,FLK,Falkland Islands (Malvinas),developing,
+FM,FSM,Micronesia (Federated States of),developing,LM
+FO,FRO,Faroe Islands,developed,H
+FR,FRA,France,developed,H
+GA,GAB,Gabon,developing,UM
+GB,GBR,United Kingdom of Great Britain and Northern Ireland,developed,H
+GD,GRD,Grenada,developing,UM
+GE,GEO,Georgia,transition,UM
+GF,GUF,French Guiana,developing,
+GG,GGY,Guernsey,developed,
+GH,GHA,Ghana,developing,LM
+GI,GIB,Gibraltar,developed,H
+GL,GRL,Greenland,developed,H
+GM,GMB,Gambia,developing,L
+GN,GIN,Guinea,developing,LM
+GP,GLP,Guadeloupe,developing,
+GQ,GNQ,Equatorial Guinea,developing,UM
+GR,GRC,Greece,developed,H
+GS,SGS,South Georgia and the South Sandwich Islands,developing,
+GT,GTM,Guatemala,developing,UM
+GU,GUM,Guam,developing,H
+GW,GNB,Guinea-Bissau,developing,L
+GY,GUY,Guyana,developing,H
+HK,HKG,"China, Hong Kong Special Administrative Region",developing,H
+HM,HMD,Heard Island and McDonald Islands,developing,
+HN,HND,Honduras,developing,LM
+HR,HRV,Croatia,developed,H
+HT,HTI,Haiti,developing,LM
+HU,HUN,Hungary,developed,H
+ID,IDN,Indonesia,developing,UM
+IE,IRL,Ireland,developed,H
+IL,ISR,Israel,developing,H
+IM,IMN,Isle of Man,developed,H
+IN,IND,India,developing,LM
+IO,IOT,British Indian Ocean Territory,developing,
+IQ,IRQ,Iraq,developing,UM
+IR,IRN,Iran (Islamic Republic of),developing,LM
+IS,ISL,Iceland,developed,H
+IT,ITA,Italy,developed,H
+JE,JEY,Jersey,developed,
+JM,JAM,Jamaica,developing,UM
+JO,JOR,Jordan,developing,LM
+JP,JPN,Japan,developed,H
+KE,KEN,Kenya,developing,LM
+KG,KGZ,Kyrgyzstan,transition,LM
+KH,KHM,Cambodia,developing,LM
+KI,KIR,Kiribati,developing,LM
+KM,COM,Comoros,developing,LM
+KN,KNA,Saint Kitts and Nevis,developing,H
+KP,PRK,Democratic People's Republic of Korea,developing,L
+KR,KOR,Republic of Korea,developing,H
+KW,KWT,Kuwait,developing,H
+KY,CYM,Cayman Islands,developing,H
+KZ,KAZ,Kazakhstan,transition,UM
+LA,LAO,Lao People's Democratic Republic,developing,LM
+LB,LBN,Lebanon,developing,LM
+LC,LCA,Saint Lucia,developing,UM
+LI,LIE,Liechtenstein,developed,H
+LK,LKA,Sri Lanka,developing,LM
+LR,LBR,Liberia,developing,L
+LS,LSO,Lesotho,developing,LM
+LT,LTU,Lithuania,developed,H
+LU,LUX,Luxembourg,developed,H
+LV,LVA,Latvia,developed,H
+LY,LBY,Libya,developing,UM
+MA,MAR,Morocco,developing,LM
+MC,MCO,Monaco,developed,H
+MD,MDA,Republic of Moldova,transition,UM
+ME,MNE,Montenegro,transition,UM
+MF,MAF,Saint Martin (French Part),developing,H
+MG,MDG,Madagascar,developing,L
+MH,MHL,Marshall Islands,developing,UM
+MK,MKD,North Macedonia,transition,UM
+ML,MLI,Mali,developing,L
+MM,MMR,Myanmar,developing,LM
+MN,MNG,Mongolia,developing,LM
+MO,MAC,"China, Macao Special Administrative Region",developing,H
+MP,MNP,Northern Mariana Islands,developing,H
+MQ,MTQ,Martinique,developing,
+MR,MRT,Mauritania,developing,LM
+MS,MSR,Montserrat,developing,
+MT,MLT,Malta,developed,H
+MU,MUS,Mauritius,developing,UM
+MV,MDV,Maldives,developing,UM
+MW,MWI,Malawi,developing,L
+MX,MEX,Mexico,developing,UM
+MY,MYS,Malaysia,developing,UM
+MZ,MOZ,Mozambique,developing,L
+NC,NCL,New Caledonia,developing,H
+NE,NER,Niger,developing,L
+NF,NFK,Norfolk Island,developing,
+NG,NGA,Nigeria,developing,LM
+NI,NIC,Nicaragua,developing,LM
+NL,NLD,Netherlands (Kingdom of the),developed,H
+NO,NOR,Norway,developed,H
+NP,NPL,Nepal,developing,LM
+NR,NRU,Naoero,developing,H
+NU,NIU,Niue,developing,
+NZ,NZL,New Zealand,developed,H
+OM,OMN,Oman,developing,H
+PA,PAN,Panama,developing,H
+PE,PER,Peru,developing,UM
+PF,PYF,French Polynesia,developing,H
+PG,PNG,Papua New Guinea,developing,LM
+PH,PHL,Philippines,developing,LM
+PK,PAK,Pakistan,developing,LM
+PL,POL,Poland,developed,H
+PM,SPM,Saint Pierre and Miquelon,developed,
+PN,PCN,Pitcairn,developing,
+PR,PRI,Puerto Rico,developing,H
+PS,PSE,State of Palestine,developing,UM
+PT,PRT,Portugal,developed,H
+PW,PLW,Palau,developing,UM
+PY,PRY,Paraguay,developing,UM
+QA,QAT,Qatar,developing,H
+RE,REU,Réunion,developing,
+RO,ROU,Romania,developed,H
+RS,SRB,Serbia,transition,UM
+RU,RUS,Russian Federation,transition,UM
+RW,RWA,Rwanda,developing,L
+SA,SAU,Saudi Arabia,developing,H
+SB,SLB,Solomon Islands,developing,LM
+SC,SYC,Seychelles,developing,H
+SD,SDN,Sudan,developing,L
+SE,SWE,Sweden,developed,H
+SG,SGP,Singapore,developing,H
+SH,SHN,Saint Helena,developing,
+SI,SVN,Slovenia,developed,H
+SJ,SJM,Svalbard and Jan Mayen Islands,developed,
+SK,SVK,Slovakia,developed,H
+SL,SLE,Sierra Leone,developing,L
+SM,SMR,San Marino,developed,H
+SN,SEN,Senegal,developing,LM
+SO,SOM,Somalia,developing,L
+SR,SUR,Suriname,developing,UM
+SS,SSD,South Sudan,developing,L
+ST,STP,Sao Tome and Principe,developing,LM
+SV,SLV,El Salvador,developing,UM
+SX,SXM,Sint Maarten (Dutch part),developing,H
+SY,SYR,Syrian Arab Republic,developing,L
+SZ,SWZ,Eswatini,developing,LM
+TC,TCA,Turks and Caicos Islands,developing,H
+TD,TCD,Chad,developing,L
+TF,ATF,French Southern Territories,developing,
+TG,TGO,Togo,developing,L
+TH,THA,Thailand,developing,UM
+TJ,TJK,Tajikistan,transition,LM
+TK,TKL,Tokelau,developing,
+TL,TLS,Timor-Leste,developing,LM
+TM,TKM,Turkmenistan,transition,UM
+TN,TUN,Tunisia,developing,LM
+TO,TON,Tonga,developing,UM
+TR,TUR,Türkiye,developing,UM
+TT,TTO,Trinidad and Tobago,developing,H
+TV,TUV,Tuvalu,developing,UM
+TZ,TZA,United Republic of Tanzania,developing,LM
+UA,UKR,Ukraine,transition,LM
+UG,UGA,Uganda,developing,L
+UM,UMI,United States Minor Outlying Islands,developing,
+US,USA,United States of America,developed,H
+UY,URY,Uruguay,developing,H
+UZ,UZB,Uzbekistan,transition,LM
+VA,VAT,Holy See,developed,
+VC,VCT,Saint Vincent and the Grenadines,developing,UM
+VE,VEN,Venezuela (Bolivarian Republic of),developing,
+VG,VGB,British Virgin Islands,developing,H
+VI,VIR,United States Virgin Islands,developing,H
+VN,VNM,Viet Nam,developing,LM
+VU,VUT,Vanuatu,developing,LM
+WF,WLF,Wallis and Futuna Islands,developing,
+WS,WSM,Samoa,developing,LM
+YE,YEM,Yemen,developing,L
+YT,MYT,Mayotte,developing,
+ZA,ZAF,South Africa,developing,UM
+ZM,ZMB,Zambia,developing,LM
+ZW,ZWE,Zimbabwe,developing,LM

@@ -1,51 +1,75 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=69"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "aife"
-version = "0.1.0"
-description = "Firm-level AI adoption measurement from online job postings"
+dynamic = ["version"]
+description = "Firm-level AI intensity from online job postings: measurement, causal estimation and forecasting"
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "Apache-2.0" }
+license = "Apache-2.0"
 authors = [
     { name = "Liqian Yan", email = "eric@linkscape.app" },
     { name = "Yintong Chen" },
     { name = "Zichun Qiu" },
 ]
-keywords = ["labor-economics", "nlp", "knowledge-distillation", "job-postings"]
+keywords = ["labor-economics", "nlp", "knowledge-distillation", "job-postings", "web-data-commons"]
 classifiers = [
     "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: Apache Software License",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
 dependencies = [
-    "google-cloud-aiplatform>=1.60",
+    "google-genai>=1.20",
+    "matplotlib>=3.8",
+    "moderndid>=0.4",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "pycountry>=24.6",
+    "pydantic>=2.7",
+    "pyfixest>=0.30",
+    "scikit-learn>=1.5",
+    "scipy>=1.13",
+    "tokenizers>=0.20",
+    "torch>=2.4",
+    "transformers>=4.48",
+    "xgboost>=2.1",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "pytest-asyncio>=0.23", "ruff>=0.6"]
+dev = ["mypy>=1.13", "pytest>=8", "pytest-cov>=5", "ruff>=0.8"]
 
 [project.urls]
+Paper = "https://liqianyan.com/aife-engine/"
 Repository = "https://github.com/ericyan534-dev/aife-engine"
 
 [project.scripts]
 aife = "aife.cli:main"
 
+[tool.setuptools.dynamic]
+version = { attr = "aife.__version__" }
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-"aife.prompts" = ["*.txt"]
+aife = ["py.typed", "prompts/*.txt", "data/*.csv", "data/*.txt"]
 
 [tool.ruff]
-line-length = 100
+line-length = 120
 target-version = "py311"
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "UP", "B", "SIM"]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "C4", "RUF", "PT", "NPY", "PD002", "PL"]
+ignore = ["PLR0913", "PLR0917", "PLR2004", "PLC0415", "RUF001", "RUF002", "RUF003", "PLR0915"]
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+ignore_missing_imports = true
+untyped_calls_exclude = ["torch", "transformers"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-asyncio_mode = "auto"
+addopts = "--cov=aife --cov-report=term-missing"
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning", "ignore::UserWarning"]

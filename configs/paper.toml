@@ -1,0 +1,73 @@
+# Every constant the manuscript fixes, in one place. Section references are to the paper.
+
+[llm]                                  # sections 4.1.1 and 4.2.1
+model = "gemini-2.0-flash-001"
+temperature = 0.0
+top_k = 1
+usd_per_million_input = 0.10           # Gemini 2.0 Flash list price; check before a run
+usd_per_million_output = 0.40
+budget_usd = 25.0                      # the run stops before spending more than this
+workers = 16
+retries = 5
+offline = false
+cache = "out/full/llm-responses.jsonl"
+
+[gold]                                 # section 4.4.1
+seed = 0
+calibration = { years = [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024], per_year = 500 }
+evaluation = { years = [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024], per_year = 500 }
+
+[student]                              # sections 4.3.2-4.3.3
+backbone = "answerdotai/ModernBERT-large"
+max_length = 8192
+head_hidden = 1024
+lam = 1.0
+lr = 2e-5
+warmup = 0.1
+batch_size = 32
+weight_decay = 0.01
+epochs = 3
+patience = 1
+seed = 0
+
+[evaluate]                             # section 4.6.1-4.6.2
+k = 8
+resamples = 10000
+seed = 0
+tfidf_test_size = 1500
+
+[sample]                               # section 5.1
+min_run = 3
+min_postings = 5
+
+[estimation]                           # sections 5.3-5.6
+percentile = 75
+thresholds = [30, 40, 50, 60, 70, 75, 80, 90, 95]
+pre_years = [2012, 2015]
+
+[forecast]                             # section 6.3 and Appendix R
+hidden = 128
+heads = 4
+dropout = 0.1
+lr = 1e-3
+batch_size = 256
+epochs = 100
+patience = 10
+lookback = 4
+weight_decay = 1e-4
+gamma = 0.1
+pca_k = 64
+decay = 0.3
+trees = 500
+seed = 0
+
+[backtest]                             # section 6.5.1
+first_test = 2021
+windows = 4
+
+[validation]                           # planted effects for estimator validation on simulated panels
+firms = 1500
+twfe_beta = -0.12
+event_effects = { "0" = -0.02, "1" = -0.05, "2" = -0.06, "3" = -0.07 }
+iv_beta = -0.3
+forecast_firms = 400

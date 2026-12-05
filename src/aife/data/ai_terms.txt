@@ -1,0 +1,76 @@
+# KW-Dict lexicon for the Tier 1 baseline (section 4.6.2). Compiled for this repository from the
+# AI skill families in Acemoglu, Autor, Hazell and Restrepo (2022), the AI applications in Felten,
+# Raj and Seamans (2021) and the AI/ML entries of the O*NET technology-skills taxonomy. One term or
+# phrase per line, matched case-insensitively on word boundaries.
+artificial intelligence
+AI
+machine learning
+ML
+deep learning
+neural network
+neural networks
+natural language processing
+NLP
+computer vision
+image recognition
+speech recognition
+language model
+language models
+large language model
+LLM
+LLMs
+generative AI
+GenAI
+transformer
+transformers
+BERT
+GPT
+ChatGPT
+prompt engineering
+reinforcement learning
+supervised learning
+unsupervised learning
+classification model
+predictive modeling
+predictive modelling
+recommender system
+recommendation system
+recommendation systems
+data science
+data scientist
+MLOps
+model training
+fine-tuning
+feature engineering
+TensorFlow
+PyTorch
+Keras
+scikit-learn
+CUDA
+XGBoost
+random forest
+gradient boosting
+support vector machine
+clustering
+anomaly detection
+chatbot
+chatbots
+conversational AI
+virtual agent
+robotic process automation
+RPA
+autonomous driving
+object detection
+semantic segmentation
+text mining
+sentiment analysis
+knowledge graph
+embedding
+embeddings
+vector database
+Hugging Face
+OpenAI
+SageMaker
+Vertex AI
+Azure Machine Learning
+Databricks

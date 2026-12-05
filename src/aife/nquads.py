@@ -1,80 +1,112 @@
-"""Minimal N-Quads reader for the Web Data Commons JobPosting corpus."""
+"""Stream schema.org JobPosting records out of Web Data Commons N-Quads (paper section 3)."""
 
 from __future__ import annotations
 
-from collections.abc import Iterator
+import gzip
+import re
+from collections import defaultdict
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
-from urllib.parse import urlparse
+from pathlib import Path
 
-_ESCAPES = (("\\n", "\n"), ("\\t", "\t"), ('\\"', '"'))
+_TERM = r'(<[^>]*>|_:\S+|"(?:[^"\\]|\\.)*"(?:@[\w-]+|\^\^<[^>]*>)?)'
+_QUAD = re.compile(rf"^{_TERM}\s+{_TERM}\s+{_TERM}\s+(<[^>]*>|_:\S+)\s*\.\s*$")
+_ESCAPE = re.compile(r"\\(u[0-9A-Fa-f]{4}|U[0-9A-Fa-f]{8}|.)")
+_SIMPLE = {"t": "\t", "b": "\b", "n": "\n", "r": "\r", "f": "\f", '"': '"', "'": "'", "\\": "\\"}
 
 
 @dataclass(frozen=True)
-class Quad:
-    subject: str
-    predicate: str
-    obj: str
+class Posting:
+    """One JobPosting node with the fields the paper uses."""
 
-    @property
-    def is_blank_subject(self) -> bool:
-        return self.subject.startswith("_:")
+    url: str
+    title: str
+    description: str
+    organization: str
+    date_posted: str
+    country: str
+    language: str
 
 
-def parse_line(line: str) -> Quad | None:
-    """Parse one N-Quads line. Returns None if the line is malformed."""
-    parts = line.split(" ", 2)
-    if len(parts) < 3:
+def _unescape(match: re.Match[str]) -> str:
+    code = match.group(1)
+    return chr(int(code[1:], 16)) if code[0] in "uU" and len(code) > 1 else _SIMPLE.get(code, code)
+
+
+def _term(raw: str) -> str:
+    """Return an IRI without brackets, a literal's decoded lexical form, or a blank-node label."""
+    if raw.startswith("<"):
+        return raw[1:-1]
+    if raw.startswith('"'):
+        return _ESCAPE.sub(_unescape, raw[1 : raw.rindex('"')])
+    return raw
+
+
+def _local(iri: str) -> str:
+    return re.split(r"[/#]", iri)[-1]
+
+
+def parse(line: str) -> tuple[str, str, str, str] | None:
+    """Split one N-Quads line into (subject, local predicate, object, graph label)."""
+    match = _QUAD.match(line)
+    if match is None:
         return None
-
-    subject, predicate, rest = parts
-    if rest.startswith(("<", "_:")):
-        obj = rest.split(" ", 1)[0]
-    else:
-        end = rest.rfind('"')
-        if end <= 0:
-            return None
-        obj = rest[1:end]
-        for escaped, literal in _ESCAPES:
-            obj = obj.replace(escaped, literal)
-
-    return Quad(subject, predicate, obj)
+    s, p, o, g = match.groups()
+    return s, _local(p[1:-1]), _term(o), g[1:-1]
 
 
-def normalize_domain(value: str | None) -> str | None:
-    """Reduce a URL or bare host to a lowercase registrable domain."""
-    if not value:
-        return None
-    if not value.startswith("http"):
-        value = f"http://{value}"
-    host = urlparse(value).netloc.lower()
-    if host.startswith("www."):
-        host = host[4:]
-    return host or None
-
-
-def group_by_subject(lines: Iterator[str]) -> Iterator[tuple[str, list[Quad]]]:
-    """Yield (subject URI, quads) groups.
-
-    The WDC dumps keep every quad describing one page contiguous, so a subject
-    change marks a record boundary. Blank nodes belong to the preceding URI.
-    """
-    subject: str | None = None
-    buffer: list[Quad] = []
-
+def _pages(lines: Iterable[str]) -> Iterator[tuple[str, list[tuple[str, str, str]]]]:
+    """Group consecutive quads by graph label; WDC writes each page's quads contiguously."""
+    graph, triples = "", list[tuple[str, str, str]]()
     for line in lines:
-        if not line.strip():
-            continue
-        quad = parse_line(line)
+        quad = parse(line)
         if quad is None:
             continue
+        if quad[3] != graph and triples:
+            yield graph, triples
+            triples = []
+        graph = quad[3]
+        triples.append(quad[:3])
+    if triples:
+        yield graph, triples
 
-        if not quad.is_blank_subject and quad.subject != subject:
-            if subject is not None and buffer:
-                yield subject, buffer
-            subject = quad.subject
-            buffer = []
 
-        buffer.append(quad)
+Nodes = dict[str, dict[str, list[str]]]
 
-    if subject is not None and buffer:
-        yield subject, buffer
+
+def _first(nodes: Nodes, node: str, *path: str) -> str:
+    """First literal or IRI reached from ``node`` along ``path``, skipping nodes with properties."""
+    values = [node]
+    for prop in path:
+        values = [v for n in values for v in nodes.get(n, {}).get(prop, [])]
+    return next((v for v in values if v not in nodes), "")
+
+
+def postings(lines: Iterable[str]) -> Iterator[Posting]:
+    """Assemble every typed JobPosting node, resolving blank-node organizations and places."""
+    for graph, triples in _pages(lines):
+        nodes: Nodes = defaultdict(lambda: defaultdict(list))
+        for s, p, o in triples:
+            nodes[s][p].append(o)
+
+        for subject, props in list(nodes.items()):
+            if not any(_local(t) == "JobPosting" for t in props.get("type", [])):
+                continue
+            org = _first(nodes, subject, "hiringOrganization", "name") or _first(nodes, subject, "hiringOrganization")
+            country = _first(nodes, subject, "jobLocation", "address", "addressCountry", "name")
+            yield Posting(
+                url=graph,
+                title=_first(nodes, subject, "title"),
+                description=_first(nodes, subject, "description"),
+                organization=org,
+                date_posted=_first(nodes, subject, "datePosted"),
+                country=country or _first(nodes, subject, "jobLocation", "address", "addressCountry"),
+                language=_first(nodes, subject, "inLanguage"),
+            )
+
+
+def read(path: Path) -> Iterator[Posting]:
+    """Stream postings from a plain or gzip-compressed N-Quads file."""
+    opener = gzip.open if path.suffix == ".gz" else open
+    with opener(path, "rt", encoding="utf-8", errors="replace") as handle:
+        yield from postings(handle)

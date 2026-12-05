@@ -1,26 +1,29 @@
 __pycache__/
 *.py[cod]
 .venv/
-venv/
 *.egg-info/
 build/
 dist/
 
 .env
 .env.*
-!.env.example
 *-service-account.json
-gcloud-key.json
 
+out/
 *.gz
 *.nq
 *.jsonl
 *.csv
+*.npy
+!data/sample/*.gz
+!data/sample/*.jsonl
+!src/aife/data/*.csv
 !tests/data/*.csv
 
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
 .coverage
+coverage.xml
 htmlcov/
 .DS_Store
