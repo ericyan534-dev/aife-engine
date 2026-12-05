@@ -1,5 +1,18 @@
 # AIFE Engine
 
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg">
+  <img src=".github/assets/banner-light.svg" alt="AIFE Engine: Measuring firm-level AI adoption from online job postings." width="1200" height="200">
+</picture>
+</p>
+
+<p align="center">
+  <a href="https://github.com/ericyan534-dev/aife-engine/commits/main"><img src="https://img.shields.io/github/last-commit/ericyan534-dev/aife-engine?style=flat-square&labelColor=17181A&color=1F6F6B" alt="Last commit" height="20"></a>
+  <a href="https://github.com/ericyan534-dev/aife-engine/stargazers"><img src="https://img.shields.io/github/stars/ericyan534-dev/aife-engine?style=flat-square&labelColor=17181A&color=1F6F6B" alt="Stars" height="20"></a>
+  <a href="https://liqianyan.com/aife-engine/"><img src="https://img.shields.io/badge/paper-liqianyan.com-1F6F6B?style=flat-square&labelColor=17181A" alt="Paper" height="20"></a>
+</p>
+
 [![CI](https://github.com/ericyan534-dev/aife-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/ericyan534-dev/aife-engine/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/)
@@ -110,3 +123,10 @@ See [`CITATION.cff`](CITATION.cff).
 ## License
 
 Licensed under the [Apache License 2.0](LICENSE).
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/divider-dark.svg">
+  <img src=".github/assets/divider-light.svg" alt="Decorative wave divider" width="1200" height="40">
+</picture>
+</p>

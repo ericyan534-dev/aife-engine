@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="200" viewBox="0 0 1200 200" role="img" aria-labelledby="t">
+<title id="t">AIFE Engine: Measuring firm-level AI adoption from online job postings.</title>
+<style>.nm{opacity:0;animation:in .9s .05s cubic-bezier(.2,.7,.2,1) forwards}.sb{opacity:0;animation:in .9s .25s cubic-bezier(.2,.7,.2,1) forwards}
+.bar{transform-box:fill-box;transform-origin:top;transform:scaleY(0);animation:grow .8s .0s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes grow{to{transform:scaleY(1)}}
+.b{transform-box:fill-box;transform-origin:bottom;animation:g 3.6s ease-in-out infinite}@keyframes g{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.nm,.sb{opacity:1}.bar{transform:none}}</style>
+<rect width="1200" height="200" rx="20" fill="#17181A"/>
+<rect x=".5" y=".5" width="1199" height="199" rx="19.5" fill="none" stroke="#F1EFE8" stroke-opacity="0.16"/>
+<rect class="bar" x="40" y="44" width="6" height="112" rx="3" fill="#4DBAB3"/>
+<text class="nm" x="72" y="104" font-family="Georgia, 'Times New Roman', 'Songti SC', serif" font-weight="700" font-size="60" fill="#F1EFE8">AIFE Engine</text>
+<text class="sb" x="72" y="148" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" fill="#A5A39A">Measuring firm-level AI adoption from online job postings.</text>
+<rect class="b" style="animation-delay:0.0s" x="923" y="117" width="20" height="38" rx="3" fill="#4DBAB3" fill-opacity="0.45"/><rect class="b" style="animation-delay:0.35s" x="953" y="93" width="20" height="62" rx="3" fill="#4DBAB3" fill-opacity="0.55"/><rect class="b" style="animation-delay:0.7s" x="983" y="109" width="20" height="46" rx="3" fill="#4DBAB3" fill-opacity="0.65"/><rect class="b" style="animation-delay:1.0499999999999998s" x="1013" y="67" width="20" height="88" rx="3" fill="#4DBAB3" fill-opacity="0.75"/><rect class="b" style="animation-delay:1.4s" x="1043" y="85" width="20" height="70" rx="3" fill="#4DBAB3" fill-opacity="0.85"/><rect class="b" style="animation-delay:1.75s" x="1073" y="47" width="20" height="108" rx="3" fill="#4DBAB3" fill-opacity="0.95"/><rect x="915" y="157" width="190" height="2" fill="#F1EFE8" fill-opacity=".35"/>
+</svg>
