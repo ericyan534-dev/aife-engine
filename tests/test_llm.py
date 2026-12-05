@@ -77,3 +77,23 @@ def test_label_renders_whole_posting_and_drops_failures(tmp_path: Path) -> None:
     out = teacher.label(postings, Teacher(LLMConfig(retries=1), tmp_path / "c.jsonl", fake))
     assert list(out.posting_id) == ["keep"]
     assert out.teacher_score.iloc[0] == 0
+
+
+def test_gemini_request_uses_the_paper_decoding(monkeypatch: pytest.MonkeyPatch) -> None:
+    from google import genai
+
+    sent: dict[str, object] = {}
+
+    class Models:
+        def generate_content(self, model: str, contents: str, config: object) -> object:
+            sent.update(model=model, contents=contents, config=config)
+            usage = type("U", (), {"prompt_token_count": 12, "candidates_token_count": 3})()
+            return type("R", (), {"text": '{"ok": 1}', "usage_metadata": usage})()
+
+    monkeypatch.setattr(genai, "Client", type("C", (), {"models": Models()}))
+    call = llm.gemini(LLMConfig())
+    assert call("prompt text", {"type": "object"}) == ('{"ok": 1}', 12, 3)
+    config = sent["config"]
+    assert sent["model"] == "gemini-2.0-flash-001"
+    assert (config.temperature, config.top_k, config.response_mime_type) == (0.0, 1, "application/json")  # type: ignore[attr-defined]
+    assert {s.threshold.name for s in config.safety_settings} == {"BLOCK_NONE"}  # type: ignore[attr-defined]
