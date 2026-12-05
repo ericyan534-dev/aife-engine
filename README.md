@@ -29,8 +29,7 @@ data into scored firm–year observations:
 | Teacher scoring | `aife.score` | Assign each posting an AIFE score and a task label under deterministic decoding |
 | Index construction | `aife.score` | `aife_index` and `task_shares` aggregate postings to the firm–year level |
 
-Not included here. The wider study additionally covers student-model distillation into a ModernBERT encoder, human-in-the-loop calibration, the econometric analysis (two-way fixed effects, event study, shift-share IV), and the Temporal Fusion Transformer forecasting system. Nothing in this repository should be read as reproducing the paper's reported estimates.
-
+Not included here. The wider study additionally covers student-model distillation into a ModernBERT encoder, human-in-the-loop calibration, the econometric analysis (two-way fixed effects, event study, shift-share IV), and the Temporal Fusion Transformer forecasting system.
 
 ## Install
 
@@ -99,17 +98,6 @@ under review and version control.
 derived from Common Crawl. The dumps are N-Quads, one RDF statement per line, with the
 fourth element recording the source page — so every extracted field remains traceable to
 the page it came from. The corpus is not redistributed here; download it from WDC directly.
-
-## Limitations
-
-- **Demand-side only.** Job postings measure labor *demand*. They say nothing about worker
-  supply, skills, wages, or whether anyone was hired.
-- **Coverage bias.** The corpus over-represents English-language, digitally posted roles at
-  formal-sector firms. Informal labor markets and firms without a web presence are absent.
-- **Generated regressor.** AIFE is a model output, not a verified fact about a firm. It
-  captures stated hiring intent, not deployed technology.
-- **Firm covariates are model estimates.** `firm_age`, `firm_size`, and `country` come from
-  the language model, not a company registry, and carry the corresponding error.
 
 ## Citation
 
